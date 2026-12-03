@@ -1,0 +1,28 @@
+<section id="topologia">
+<h2>Topologia: dois caminhos de três saltos</h2>
+<!-- S 0,240,240,120  R1 480,40,240,120  R2 944,40,240,120  R3 480,440,240,120  R4 944,440,240,120  C 1424,240,240,120 -->
+<div class="topo">
+<div class="node" style="left:0px; top:240px"><p class="nm">S</p><p class="pt">UDP 5000</p></div>
+<div class="node up" style="left:480px; top:40px"><p class="nm">R1</p><p class="pt">UDP 5001</p></div>
+<div class="node up" style="left:944px; top:40px"><p class="nm">R2</p><p class="pt">UDP 5002</p></div>
+<div class="node down" style="left:480px; top:440px"><p class="nm">R3</p><p class="pt">UDP 5003</p></div>
+<div class="node down" style="left:944px; top:440px"><p class="nm">R4</p><p class="pt">UDP 5004</p></div>
+<div class="node" style="left:1424px; top:240px"><p class="nm">C</p><p class="pt">UDP 5005</p></div>
+<x-connector class="c-up" x1="240" y1="270" x2="480" y2="100"></x-connector>
+<x-connector class="c-up" x1="720" y1="100" x2="944" y2="100"></x-connector>
+<x-connector class="c-up" x1="1184" y1="100" x2="1424" y2="270"></x-connector>
+<x-connector class="c-down" x1="240" y1="330" x2="480" y2="500"></x-connector>
+<x-connector class="c-down" x1="720" y1="500" x2="944" y2="500"></x-connector>
+<x-connector class="c-down" x1="1184" y1="500" x2="1424" y2="330"></x-connector>
+<p class="edge-l" style="left:262px; top:136px">TTL 2</p>
+<p class="edge-l" style="left:784px; top:44px">TTL 1</p>
+<p class="edge-l" style="left:1290px; top:120px">TTL 0</p>
+<p class="edge-l" style="left:262px; top:428px">TTL 2</p>
+<p class="edge-l" style="left:784px; top:444px">TTL 1</p>
+<p class="edge-l" style="left:1290px; top:448px">TTL 0</p>
+<p style="position:absolute; left:480px; top:236px; width:704px; font-size:28px; font-weight:600; color:#1F6F84">Caminho superior: S → R1 → R2 → C</p>
+<p style="position:absolute; left:480px; top:332px; width:704px; font-size:28px; font-weight:600; color:#B4461F">Caminho inferior: S → R3 → R4 → C</p>
+</div>
+<p class="small">S = sensor · C = coletor · rótulos das setas = TTL recebido pelo próximo nó · cada nó envia e recebe pela mesma porta em 127.0.0.1</p>
+<aside>Topologia (1 min). Seis processos no mesmo computador, cada um com uma porta UDP fixa. A tabela de vizinhos em config.py define quem pode enviar a quem: R1 só aceita S, R2 só aceita R1, e C só aceita R2 e R4. Como cada nó usa a mesma porta para enviar e receber, o receptor identifica o remetente do salto pela porta de origem do datagrama. Mostrar o TTL: sai do sensor com 2, chega em C com 0.</aside>
+</section>

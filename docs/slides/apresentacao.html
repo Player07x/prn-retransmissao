@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede PRN com Retransmissão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #14212B;
+  --paper: #F5F3EE;
+  --paper2: #E8E4DA;
+  --teal: #1F6F84;
+  --teal-light: #6FB8C9;
+  --orange: #B4461F;
+  --orange-light: #F08A5D;
+  --muted: #4A5661;
+  --soft: #C9D3DA;
+  --rule: #CFC9BC;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.dark { background: var(--ink); color: var(--paper); }
+section.alt { background: var(--paper2); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.1; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 30px; }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--teal); letter-spacing: 1px; }
+.dark .eyebrow { color: var(--teal-light); }
+.lead { font-size: 32px; color: var(--muted); }
+.dark .lead { color: var(--soft); }
+.small { font-size: 24px; color: var(--muted); }
+.dark .small { color: var(--soft); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* Capa */
+.cover-meta { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta p { font-size: 28px; color: var(--soft); }
+.cover-bar { display: flex; gap: 16px; }
+
+/* Cartões */
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--paper2);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.alt .card { background: var(--paper); }
+.card.teal { border-top: 8px solid var(--teal); }
+.card.orange { border-top: 8px solid var(--orange); }
+.card.ink { border-top: 8px solid var(--ink); }
+.card .label { font-size: 24px; font-weight: 600; color: var(--teal); }
+.card .label-o { font-size: 24px; font-weight: 600; color: var(--orange); }
+.card .body { font-size: 28px; color: var(--muted); }
+.card .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.0; color: var(--ink); }
+
+/* Números grandes (slide escuro) */
+.stats { display: flex; gap: 24px; }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--muted); padding-top: 24px; }
+.stat .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.0; color: var(--orange-light); }
+.stat .t { font-size: 28px; color: var(--soft); }
+
+/* Tabelas */
+table { font-size: 26px; color: var(--ink); width: 100%; }
+.t24 { font-size: 24px; }
+tr.head-row { background: var(--ink); }
+th { color: var(--paper); font-weight: 600; text-align: left; }
+tr.hl { background: #DCEBEE; }
+tr.bad { background: #F5E0D6; }
+
+/* Diagrama de topologia */
+.topo { position: relative; width: 1664px; height: 600px; }
+.node {
+  position: absolute;
+  box-sizing: border-box;
+  width: 240px;
+  height: 120px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.node.up { border-color: var(--teal); }
+.node.down { border-color: var(--orange); }
+.node .nm { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.0; }
+.node .pt { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted); }
+.edge-l { position: absolute; width: 96px; font-size: 24px; font-weight: 600; color: var(--muted); }
+.c-up { color: var(--teal); border-width: 3px; }
+.c-down { color: var(--orange); border-width: 3px; }
+.c-ink { color: var(--ink); border-width: 3px; }
+
+/* Bloco de código */
+.code {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 32px 40px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+}
+.code .k { color: var(--teal-light); }
+.code .c { color: var(--soft); }
+
+.row { display: flex; gap: 48px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+.pill { font-size: 24px; font-weight: 600; background: var(--ink); color: var(--paper); padding: 8px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.ok { background: var(--teal); }
+.pill.warn { background: var(--orange); }
+
+.spacer { flex: 1; }
+
+
+html, body { margin: 0; height: 100%; background: #0B1117; overflow: hidden; }
+.quadro { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+          transform-origin: 0 0; display: none; }
+.quadro.ativo { display: block; }
+section { width: 1920px; height: 1080px; box-sizing: border-box;
+          overflow: hidden; position: relative; }
+section aside { display: none; }
+table { border-collapse: collapse; }
+th, td { padding: 0.35em 0.6em; border-bottom: 1px solid var(--rule); }
+#notas { position: fixed; left: 0; right: 0; bottom: 0; max-height: 35%;
+         overflow: auto; padding: 16px 24px; background: rgba(11,17,23,.94);
+         color: #E8E4DA; font: 18px/1.45 Inter, Arial, sans-serif; display: none; }
+#notas.visivel { display: block; }
+#contador { position: fixed; right: 16px; bottom: 12px; color: #8A96A0;
+            font: 14px Inter, Arial, sans-serif; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  .quadro { position: static; display: block; transform: none !important;
+            break-after: page; }
+  .quadro:last-child { break-after: auto; }
+  section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #notas, #contador { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<!-- Gerado por montar_apresentacao.py a partir de fonte/. Edite a fonte, não este arquivo. -->
+<div class="quadro">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Redes Móveis · Engenharia de Software · IFG Câmpus Inhumas · 2026/2</p>
+<div class="spacer"></div>
+<h1>Rede PRN com retransmissão</h1>
+<p class="lead">Um sensor, quatro retransmissores, dois caminhos de três saltos e um coletor que guarda cada leitura uma única vez.</p>
+<div class="spacer"></div>
+<div class="cover-meta">
+<p>João Antonio A. B. Camilo · João Pedro Neto</p>
+<p>Prof. Rogério Sousa e Silva · 03/12/2026</p>
+</div>
+<aside>Abertura (30 s). Apresentar o grupo e a proposta: emular uma Packet Radio Network em que um sensor distante entrega leituras de temperatura a um coletor passando por retransmissores. Dizer que vamos mostrar a topologia, o código, os sete testes e uma demonstração ao vivo.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="problema">
+<div class="head">
+<p class="eyebrow">O problema</p>
+<h2>O sensor não alcança o coletor sozinho</h2>
+<p class="lead">Cada leitura precisa de três saltos. Para tolerar falhas, o sensor envia uma cópia por cada um de dois caminhos independentes.</p>
+</div>
+<div class="spacer"></div>
+<div class="cards">
+<div class="card teal">
+<p class="label">Multi-hop</p>
+<h3>Três saltos até C</h3>
+<p class="body">Cada nó só fala com o vizinho previsto na tabela. O pacote passa por dois retransmissores antes de chegar ao coletor.</p>
+</div>
+<div class="card orange">
+<p class="label-o">Redundância</p>
+<h3>Dois caminhos disjuntos</h3>
+<p class="body">R1 → R2 e R3 → R4 não têm nó em comum. A falha de um retransmissor derruba só o seu caminho.</p>
+</div>
+<div class="card ink">
+<p class="label">Controle</p>
+<h3>Duplicatas e TTL</h3>
+<p class="body">O par (origem, sequencia) evita salvar a mesma leitura duas vezes. O TTL limita quantos saltos o pacote pode dar.</p>
+</div>
+</div>
+<aside>Contexto (45 s). Numa Packet Radio Network, um nó longe do destino depende de outros nós para repassar seus pacotes. Aqui o sensor S está longe do coletor C: cada leitura passa por dois retransmissores. Como qualquer retransmissor pode falhar, o sensor manda uma cópia por cada caminho. Isso cria duplicatas no coletor, que precisam ser controladas, e o TTL impede que um pacote circule além do necessário.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="topologia">
+<h2>Topologia: dois caminhos de três saltos</h2>
+<!-- S 0,240,240,120  R1 480,40,240,120  R2 944,40,240,120  R3 480,440,240,120  R4 944,440,240,120  C 1424,240,240,120 -->
+<div class="topo">
+<div class="node" style="left:0px; top:240px"><p class="nm">S</p><p class="pt">UDP 5000</p></div>
+<div class="node up" style="left:480px; top:40px"><p class="nm">R1</p><p class="pt">UDP 5001</p></div>
+<div class="node up" style="left:944px; top:40px"><p class="nm">R2</p><p class="pt">UDP 5002</p></div>
+<div class="node down" style="left:480px; top:440px"><p class="nm">R3</p><p class="pt">UDP 5003</p></div>
+<div class="node down" style="left:944px; top:440px"><p class="nm">R4</p><p class="pt">UDP 5004</p></div>
+<div class="node" style="left:1424px; top:240px"><p class="nm">C</p><p class="pt">UDP 5005</p></div>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="240" y1="270" x2="469.2" y2="107.6" stroke="#1F6F84" stroke-width="3" stroke-linecap="round"/><polygon points="480.0,100.0 473.0,113.0 465.4,102.2" fill="#1F6F84" stroke="#1F6F84" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="720" y1="100" x2="930.8" y2="100.0" stroke="#1F6F84" stroke-width="3" stroke-linecap="round"/><polygon points="944.0,100.0 930.8,106.6 930.8,93.4" fill="#1F6F84" stroke="#1F6F84" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="1184" y1="100" x2="1413.2" y2="262.4" stroke="#1F6F84" stroke-width="3" stroke-linecap="round"/><polygon points="1424.0,270.0 1409.4,267.8 1417.0,257.0" fill="#1F6F84" stroke="#1F6F84" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="240" y1="330" x2="469.2" y2="492.4" stroke="#B4461F" stroke-width="3" stroke-linecap="round"/><polygon points="480.0,500.0 465.4,497.8 473.0,487.0" fill="#B4461F" stroke="#B4461F" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="720" y1="500" x2="930.8" y2="500.0" stroke="#B4461F" stroke-width="3" stroke-linecap="round"/><polygon points="944.0,500.0 930.8,506.6 930.8,493.4" fill="#B4461F" stroke="#B4461F" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg aria-hidden="true" width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible"><line x1="1184" y1="500" x2="1413.2" y2="337.6" stroke="#B4461F" stroke-width="3" stroke-linecap="round"/><polygon points="1424.0,330.0 1417.0,343.0 1409.4,332.2" fill="#B4461F" stroke="#B4461F" stroke-width="1" stroke-linejoin="round"/></svg>
+<p class="edge-l" style="left:262px; top:136px">TTL 2</p>
+<p class="edge-l" style="left:784px; top:44px">TTL 1</p>
+<p class="edge-l" style="left:1290px; top:120px">TTL 0</p>
+<p class="edge-l" style="left:262px; top:428px">TTL 2</p>
+<p class="edge-l" style="left:784px; top:444px">TTL 1</p>
+<p class="edge-l" style="left:1290px; top:448px">TTL 0</p>
+<p style="position:absolute; left:480px; top:236px; width:704px; font-size:28px; font-weight:600; color:#1F6F84">Caminho superior: S → R1 → R2 → C</p>
+<p style="position:absolute; left:480px; top:332px; width:704px; font-size:28px; font-weight:600; color:#B4461F">Caminho inferior: S → R3 → R4 → C</p>
+</div>
+<p class="small">S = sensor · C = coletor · rótulos das setas = TTL recebido pelo próximo nó · cada nó envia e recebe pela mesma porta em 127.0.0.1</p>
+<aside>Topologia (1 min). Seis processos no mesmo computador, cada um com uma porta UDP fixa. A tabela de vizinhos em config.py define quem pode enviar a quem: R1 só aceita S, R2 só aceita R1, e C só aceita R2 e R4. Como cada nó usa a mesma porta para enviar e receber, o receptor identifica o remetente do salto pela porta de origem do datagrama. Mostrar o TTL: sai do sensor com 2, chega em C com 0.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="pacote" class="alt">
+<div class="head">
+<p class="eyebrow">Pacote</p>
+<h2>Um JSON de cinco campos; o TTL cai um por salto</h2>
+</div>
+<div class="row">
+<div class="col" style="flex:0 0 600px">
+<div class="code">
+<p class="mono" style="font-size:28px">{</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"origem": "S",</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"destino": "C",</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"sequencia": 42,</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"ttl": 2,</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"temperatura_c": 27.4</p>
+<p class="mono" style="font-size:28px">}</p>
+</div>
+<p class="small">O par (origem, sequencia) identifica a leitura. As duas cópias levam o mesmo identificador e a mesma temperatura.</p>
+</div>
+<div class="col">
+<table>
+<tr class="head-row"><th style="width:44%">Salto</th><th style="width:28%">TTL recebido</th><th>T6 (TTL inicial 2)</th></tr>
+<tr><td>Antes do envio (S)</td><td>3</td><td>2</td></tr>
+<tr><td>S → R1 · S → R3</td><td>2</td><td>1</td></tr>
+<tr><td>R1 → R2 · R3 → R4</td><td>1</td><td>0: descarta</td></tr>
+<tr><td>R2 → C · R4 → C</td><td>0: aceito em C</td><td>não chega</td></tr>
+</table>
+<p class="small">Validação: origem é texto, destino é "C", sequencia é inteiro ≥ 1, ttl é inteiro ≥ 0 (bool recusado), temperatura_c é número.</p>
+</div>
+</div>
+<aside>Pacote (45 s). Mostrar o JSON. O TTL vale 3 antes do primeiro envio; o sensor já envia com 2, porque o salto S → R conta. Cada retransmissor reduz um. Em C o TTL é 0, e o destino aceita. No teste T6, com TTL inicial 2, quem recebe 0 é R2 ou R4, que descartam por limite de saltos. A validação de tipos é rígida: um ttl "2" como texto, negativo ou True é rejeitado como erro de formato.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="retransmissor">
+<div class="head">
+<p class="eyebrow">Retransmissores R1–R4</p>
+<h2>Cinco verificações, nesta ordem, para cada datagrama</h2>
+</div>
+<table style="font-size:28px">
+<tr class="head-row"><th style="width:6%">#</th><th style="width:52%">Verificação</th><th>Se falhar, o log registra</th></tr>
+<tr><td>1</td><td>Remetente permitido, pela porta de origem</td><td>erro_remetente</td></tr>
+<tr><td>2</td><td>JSON, campos, tipos, destino = C e TTL ≥ 0</td><td>erro_formato</td></tr>
+<tr><td>3</td><td>(origem, sequencia) ainda não encaminhado</td><td>descarte_duplicata</td></tr>
+<tr><td>4</td><td>TTL recebido maior que 0</td><td>descarte_ttl</td></tr>
+<tr class="hl"><td>5</td><td>Envia ao próximo nó com TTL − 1</td><td>envio_tentativa, depois envio_aceito ou envio_erro</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="lead">O identificador só entra em <b>ja_encaminhados</b> depois do <b>envio_aceito</b>. Um erro de envio é registrado e o nó continua recebendo.</p>
+<aside>Retransmissor (1 min). Mostrar no código a função executar_retransmissor em no.py. Todo datagrama gera um evento de recepção e passa por estas verificações. A ordem importa: primeiro quem mandou, depois se o pacote é válido, depois se já foi encaminhado, e só então o TTL. Tentativa, envio aceito e erro de envio são registrados separadamente, como pede o enunciado. Um envio aceito pelo socket UDP não prova que o próximo nó recebeu.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="coletor">
+<div class="head">
+<p class="eyebrow">Coletor e logs</p>
+<h2>C salva cada leitura uma vez; todo nó registra cada evento</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<h3>Coletor C</h3>
+<ul style="font-size:28px; color:#4A5661; display:flex; flex-direction:column; gap:12px; margin:0">
+<li>Aceita só R2 e R4 como remetentes</li>
+<li>Aceita TTL 0, pois é o destino</li>
+<li>1ª cópia: entrega_unica e uma linha no CSV de leituras</li>
+<li>Demais cópias: duplicata</li>
+</ul>
+</div>
+<div class="card ink">
+<h3>Log CSV por nó</h3>
+<p class="body mono" style="font-size:24px">id_execucao · horario · no · origem · sequencia · remetente_salto · proximo_no · ttl · acao</p>
+<p class="body">Ações distintas para geração, envio, recepção, entrega única, duplicata, descarte por TTL e erro de formato ou remetente.</p>
+</div>
+</div>
+<p class="lead">Envio aceito não é entrega. O analisar.py cruza cada <b>envio_aceito</b> com a <b>recepcao</b> no log do próximo nó.</p>
+<aside>Coletor e logs (1 min). O coletor guarda em um dicionário a primeira cópia de cada identificador e grava o CSV com horário, temperatura, TTL e último retransmissor. Os logs seguem o formato pedido: id da execução, horário, nó, origem, sequência, remetente do salto, próximo nó, TTL e ação. O id da execução aparece no nome dos arquivos e em cada linha. O script de análise conta tudo por nó e mostra os envios que ficaram sem recepção, que é como distinguimos um envio a um nó desligado.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="testes" class="alt">
+<div class="head">
+<p class="eyebrow">Testes</p>
+<h2>Sete testes obrigatórios e um extra de validação</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:26%">Teste</th><th style="width:38%">Configuração</th><th>Evidência esperada</th></tr>
+<tr><td>T1 Um caminho</td><td>S, R1, R2 e C · 10 leituras</td><td>Entrega pelos três saltos de cima</td></tr>
+<tr><td>T2 Dois caminhos</td><td>Seis nós · 10 leituras</td><td>10 únicas e 10 duplicatas em C</td></tr>
+<tr><td>T3 Falha de R1</td><td>Desliga R1 na pausa · 20 leituras</td><td>11–20 chegam por R3 → R4</td></tr>
+<tr><td>T4 Falha de R2</td><td>Desliga R2 na pausa · 20 leituras</td><td>R1 tenta R2; R3 → R4 entrega</td></tr>
+<tr><td>T5 Dois cortes</td><td>Desliga R2 e R4 na pausa</td><td>11–20 não chegam a C</td></tr>
+<tr><td>T6 TTL insuficiente</td><td>Seis nós · TTL inicial 2</td><td>R2 e R4 descartam com TTL 0</td></tr>
+<tr><td>T7 Pacote repetido</td><td>S envia 2 cópias iguais a R1</td><td>R1 encaminha 1 e descarta 1</td></tr>
+<tr><td>T8 Extra</td><td>Pacotes inválidos e intrusos</td><td>Erros de formato e remetente</td></tr>
+</table>
+<p class="small">executar_testes.py: receptores antes do sensor, intervalo de 2 s, pausa após a leitura 10, desligamento com Ctrl+C (SIGINT), 5 s de espera no fim.</p>
+<aside>Testes (45 s). Cada teste roda em processos novos, com pasta própria em resultados. Nos testes de falha, o sensor pausa depois de enviar as duas cópias da leitura 10; esperamos as mensagens em trânsito, derrubamos os nós com Ctrl+C e retomamos na leitura 11. A interrupção fica registrada no log do sensor. O T8 é um extra nosso para mostrar a validação: JSON inválido, campo faltando, destino errado, TTL texto ou negativo e remetentes não permitidos.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="resultados">
+<div class="head">
+<p class="eyebrow">Resultados medidos nos logs</p>
+<h2>46 de 46 verificações conferem com o enunciado</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:24%">Teste</th><th style="width:10%">Geradas</th><th style="width:12%">Únicas em C</th><th style="width:13%">Duplicatas</th><th style="width:10%">Taxa</th><th style="width:11%">Envios</th><th>Verificações</th></tr>
+<tr><td>T1 Um caminho</td><td>10</td><td>10</td><td>0</td><td>100%</td><td>40</td><td>6 de 6</td></tr>
+<tr><td>T2 Dois caminhos</td><td>10</td><td>10</td><td>10</td><td>100%</td><td>60</td><td>7 de 7</td></tr>
+<tr><td>T3 Falha de R1</td><td>20</td><td>20</td><td>10</td><td>100%</td><td>100</td><td>6 de 6</td></tr>
+<tr><td>T4 Falha de R2</td><td>20</td><td>20</td><td>10</td><td>100%</td><td>110</td><td>7 de 7</td></tr>
+<tr class="bad"><td>T5 R2 e R4 fora</td><td>20</td><td>10</td><td>10</td><td>50%</td><td>100</td><td>5 de 5</td></tr>
+<tr class="bad"><td>T6 TTL insuficiente</td><td>10</td><td>0</td><td>0</td><td>0%</td><td>40</td><td>5 de 5</td></tr>
+<tr><td>T7 Pacote repetido</td><td>1</td><td>1</td><td>0</td><td>100%</td><td>4</td><td>6 de 6</td></tr>
+<tr><td>T8 Extra: validação</td><td>1</td><td>1</td><td>0</td><td>100%</td><td>11</td><td>4 de 4</td></tr>
+</table>
+<p class="small">Execução de 03/12/2026, intervalo de 2 s · taxa = 100 × únicas ÷ geradas · envios = aceitos pelo socket (sensor + retransmissores) · resultados/tabela_resultados.md</p>
+<aside>Resultados (1 min). Todos os números saem dos logs pelo analisar.py, que também confere cada teste contra o que o enunciado espera. As linhas destacadas são as que deveriam mesmo perder leituras: T5, com os dois caminhos cortados, fica em 50%; T6, com TTL insuficiente, não entrega nada. Os envios de T4 são 110 porque R1 continua encaminhando para R2 mesmo depois que R2 caiu.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="t2" class="dark">
+<div class="head">
+<p class="eyebrow">Conferência do T2</p>
+<h2>Os números do T2 batem exatamente com o enunciado</h2>
+</div>
+<div class="spacer"></div>
+<div class="stats">
+<div class="stat"><p class="n">10</p><p class="t">leituras únicas em C</p></div>
+<div class="stat"><p class="n">10</p><p class="t">duplicatas em C</p></div>
+<div class="stat"><p class="n">40</p><p class="t">encaminhamentos (10 por retransmissor)</p></div>
+<div class="stat"><p class="n">20</p><p class="t">envios do sensor</p></div>
+<div class="stat"><p class="n">60</p><p class="t">envios na rede</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">Dois caminhos custam o dobro de um: 60 envios contra 30. A primeira cópia chegou por R2 em 9 leituras e por R4 em 1, então a ordem de chegada varia.</p>
+<aside>Conferência (45 s). O enunciado pede para comparar estes valores com os logs: 10 únicas, 10 duplicatas, 40 encaminhamentos, 20 envios do sensor e 60 no total. Bateram sem diferença. Esse é também o custo da redundância: com um caminho só seriam 3 envios por leitura, 30 no total; com dois, 60. E o coletor processa 20 datagramas para guardar 10 leituras.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="falhas">
+<div class="head">
+<p class="eyebrow">Falhas (T3, T4, T5)</p>
+<h2>Com um caminho de pé, as leituras continuam chegando</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<p class="label">T3 · R1 desligado</p>
+<p class="big">10 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">Todas chegaram por R3 → R4. Os 10 envios S → R1 depois da pausa ficaram sem recepção.</p>
+</div>
+<div class="card teal">
+<p class="label">T4 · R2 desligado</p>
+<p class="big">10 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">R1 seguiu enviando a R2: 20 envios aceitos pelo socket, 10 sem recepção. R3 → R4 manteve a entrega.</p>
+</div>
+<div class="card orange">
+<p class="label-o">T5 · R2 e R4 desligados</p>
+<p class="big">0 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">Com um nó fora em cada caminho, nada chega a C. A taxa de entrega do teste caiu para 50%.</p>
+</div>
+</div>
+<p class="lead">O sensor envia pelos dois caminhos o tempo todo. Não há descoberta de rotas: a continuidade vem do caminho que sobrou.</p>
+<aside>Falhas (1 min 30 s). Este é o ponto central da redundância. Em T3 e T4 cai um retransmissor e a entrega continua 100%, porque o outro caminho não depende dele. O T4 mostra algo importante do UDP: R1 continua enviando para R2, e o socket aceita os envios, mas o log de R2 não tem recepção. Envio aceito não é entrega. No T5 derrubamos um nó de cada caminho e as leituras 11 a 20 param de chegar. Qualquer par com um nó em cada caminho tem o mesmo efeito, assim como a falha de S ou de C.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="ttl-duplicata" class="alt">
+<div class="head">
+<p class="eyebrow">TTL, duplicata e validação (T6, T7, T8)</p>
+<h2>Os descartes acontecem onde o enunciado prevê</h2>
+</div>
+<div class="cards">
+<div class="card orange">
+<p class="label-o">T6 · TTL inicial 2</p>
+<p class="big">20</p>
+<p class="small">descartes por TTL</p>
+<p class="body">R2 e R4 recebem TTL 0 e descartam as 10 cópias de cada caminho. C não recebe nenhum datagrama.</p>
+</div>
+<div class="card teal">
+<p class="label">T7 · pacote repetido</p>
+<p class="big">1 + 1</p>
+<p class="small">encaminhado + descartado em R1</p>
+<p class="body">R1 recebe duas cópias idênticas, encaminha a primeira e descarta a segunda como duplicata. C recebe 1 leitura.</p>
+</div>
+<div class="card ink">
+<p class="label">T8 · extra: validação</p>
+<p class="big">8</p>
+<p class="small">pacotes inválidos recusados</p>
+<p class="body">6 erros de formato em R1, 1 remetente estranho em R1 e 1 envio direto S → C recusado. Só o pacote válido chega.</p>
+</div>
+</div>
+<aside>TTL e duplicatas (1 min). No T6 o pacote sai do sensor com TTL 1, chega a R1 e R3 com 1, sai com 0, e R2 e R4 descartam por limite de saltos: 20 descartes, nada chega. No T7 o sensor manda duas vezes o mesmo pacote para R1; o identificador (S, 1) já está no conjunto de encaminhados na segunda vez, então R1 descarta. No T8, que fizemos a mais, testamos cada regra de validação: JSON inválido, lista em vez de objeto, campo faltando, destino X, TTL como texto e TTL negativo, além de um processo intruso numa porta qualquer e de S tentando falar direto com C.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="percurso">
+<div class="head">
+<p class="eyebrow">Percurso de uma leitura</p>
+<h2>A leitura S#5 do T2, reconstruída pelos logs</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:20%">Horário</th><th style="width:8%">Nó</th><th style="width:58%">O que o log registra</th><th>TTL</th></tr>
+<tr><td>06:17:06.584</td><td>S</td><td>leitura_gerada (27,0 °C)</td><td>3</td></tr>
+<tr><td>06:17:06.584</td><td>S</td><td>envio_aceito para R1 e para R3</td><td>2</td></tr>
+<tr><td>06:17:06.585</td><td>R1</td><td>recepcao de S, envio_aceito para R2</td><td>2 → 1</td></tr>
+<tr><td>06:17:06.585</td><td>R3</td><td>recepcao de S, envio_aceito para R4</td><td>2 → 1</td></tr>
+<tr><td>06:17:06.585</td><td>R4</td><td>recepcao de R3, envio_aceito para C</td><td>1 → 0</td></tr>
+<tr><td>06:17:06.585</td><td>R2</td><td>recepcao de R1, envio_aceito para C</td><td>1 → 0</td></tr>
+<tr class="hl"><td>06:17:06.585</td><td>C</td><td>recepcao de R2: entrega_unica, linha no CSV</td><td>0</td></tr>
+<tr class="bad"><td>06:17:06.585</td><td>C</td><td>recepcao de R4: duplicata</td><td>0</td></tr>
+</table>
+<p class="small">python3 analisar.py --rastrear T2 5 · 21 eventos em resultados/T2/percurso_seq5.md · os dois caminhos levaram cerca de 1 ms no loopback</p>
+<aside>Percurso (1 min). O enunciado pede para escolher uma leitura e reconstruir o percurso. Pegamos a leitura 5 do T2. O mesmo identificador e a mesma temperatura aparecem em todos os nós; o TTL cai um por salto; e cada recepção tem um envio aceito correspondente no nó anterior. No coletor, a cópia de R2 chegou primeiro e foi salva; a de R4 virou duplicata. Na demonstração vamos gerar esta mesma tabela ao vivo.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="demo" class="dark">
+<div class="head">
+<p class="eyebrow">Demonstração ao vivo</p>
+<h2>Uma falha e um descarte de duplicata, nos terminais</h2>
+</div>
+<div class="cards">
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">1 · Subir a rede</p>
+<p class="body" style="color:#C9D3DA">C, R1, R2, R3 e R4 em cinco terminais, sempre antes do sensor.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">2 · Falha (T4)</p>
+<p class="body" style="color:#C9D3DA">Na pausa após a leitura 10, Ctrl+C no R2 e Enter no sensor.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">3 · Seguir a leitura</p>
+<p class="body" style="color:#C9D3DA">Rastrear uma leitura depois da falha: só o caminho R3 → R4.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">4 · Duplicata (T7)</p>
+<p class="body" style="color:#C9D3DA">S manda o mesmo pacote duas vezes; R1 descarta o segundo.</p>
+</div>
+</div>
+<div class="code" style="background:#0D161D">
+<p class="mono" style="font-size:26px">python3 no.py --papel C --teste T4     <span style="color:#C9D3DA"># idem para R1, R2, R3, R4</span></p>
+<p class="mono" style="font-size:26px">python3 no.py --papel S --teste T4 --leituras 20 --pausa-em 10</p>
+<p class="mono" style="font-size:26px">python3 analisar.py --rastrear T4 12</p>
+<p class="mono" style="font-size:26px">python3 no.py --papel S --teste T7 --modo repetido</p>
+</div>
+<aside>Demonstração (2 min). Roteiro: abrir seis terminais lado a lado. Subir C, R1, R2, R3 e R4 com --teste T4 e depois o sensor com 20 leituras e pausa na 10. Mostrar os eventos passando nos terminais. Na pausa, Ctrl+C no R2, digitar R2 e Enter no sensor. Mostrar que R1 continua imprimindo envio_aceito para R2, mas R2 não existe mais, e que C continua recebendo por R4. Ao final, rodar analisar.py --rastrear T4 12. Se o tempo permitir, rodar o T7 com C, R1 e R2 e mostrar o descarte_duplicata em R1. Plano B: python3 executar_testes.py T4 T7 roda tudo sozinho em cerca de 1 minuto.</aside>
+</section>
+</div>
+<div class="quadro">
+<section id="conclusoes">
+<div class="head">
+<p class="eyebrow">Conclusões</p>
+<h2>Redundância manteve a entrega, ao custo do dobro de tráfego</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<p class="big">100%</p>
+<p class="body">das leituras entregues em três saltos com os dois caminhos ativos (T1, T2) e com um retransmissor fora (T3, T4).</p>
+</div>
+<div class="card orange">
+<p class="big">2×</p>
+<p class="body">envios para ter redundância: 60 contra 30. Um nó fora em cada caminho corta a entrega (T5: 50%).</p>
+</div>
+<div class="card ink">
+<p class="big">1 linha</p>
+<p class="body">por leitura no coletor, graças à deduplicação por (origem, sequencia). O TTL bloqueou pacotes sem saltos suficientes (T6).</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="small"><b>Limitações:</b> tudo roda no loopback, sem alcance, perda ou atraso de rádio · vizinhos fixos, sem descoberta de rotas nem confirmação · remetente identificado pela porta, sem autenticação.</p>
+<p class="small">Repositório: github.com/Player07x/prn-retransmissao · Relatório técnico entregue junto</p>
+<aside>Conclusões (45 s). Fechar com as três mensagens: o multi-hop funciona; a redundância de dois caminhos disjuntos mantém a entrega com uma falha isolada, mas dobra o tráfego e não resiste a uma falha em cada caminho; e a deduplicação mais o TTL mantêm o coletor limpo. Citar as limitações da emulação e abrir para perguntas.</aside>
+</section>
+</div>
+<div id="notas"></div>
+<div id="contador"></div>
+<script>
+
+const quadros = [...document.querySelectorAll('.quadro')];
+const notas = document.getElementById('notas');
+const contador = document.getElementById('contador');
+let atual = Math.max(0, Math.min(quadros.length - 1,
+                     parseInt(location.hash.slice(1) || '1', 10) - 1 || 0));
+function ajustar() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const x = (innerWidth - 1920 * s) / 2, y = (innerHeight - 1080 * s) / 2;
+  quadros.forEach(q => q.style.transform = `translate(${x}px, ${y}px) scale(${s})`);
+}
+function mostrar(i) {
+  atual = Math.max(0, Math.min(quadros.length - 1, i));
+  quadros.forEach((q, k) => q.classList.toggle('ativo', k === atual));
+  const nota = quadros[atual].querySelector('aside');
+  notas.textContent = nota ? nota.textContent.trim() : '';
+  contador.textContent = `${atual + 1} / ${quadros.length}`;
+  history.replaceState(null, '', '#' + (atual + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) mostrar(atual + 1);
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) mostrar(atual - 1);
+  else if (e.key === 'Home') mostrar(0);
+  else if (e.key === 'End') mostrar(quadros.length - 1);
+  else if (e.key === 'n' || e.key === 'N') notas.classList.toggle('visivel');
+  else if (e.key === 'f' || e.key === 'F') {
+    document.fullscreenElement ? document.exitFullscreen()
+                               : document.documentElement.requestFullscreen();
+  } else return;
+  e.preventDefault();
+});
+addEventListener('click', e => {
+  if (e.target.closest('#notas')) return;
+  mostrar(atual + (e.clientX > innerWidth / 2 ? 1 : -1));
+});
+addEventListener('resize', ajustar);
+ajustar();
+mostrar(atual);
+
+</script>
+</body>
+</html>

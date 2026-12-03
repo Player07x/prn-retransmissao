@@ -1,0 +1,19 @@
+<section id="resultados">
+<div class="head">
+<p class="eyebrow">Resultados medidos nos logs</p>
+<h2>46 de 46 verificações conferem com o enunciado</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:24%">Teste</th><th style="width:10%">Geradas</th><th style="width:12%">Únicas em C</th><th style="width:13%">Duplicatas</th><th style="width:10%">Taxa</th><th style="width:11%">Envios</th><th>Verificações</th></tr>
+<tr><td>T1 Um caminho</td><td>10</td><td>10</td><td>0</td><td>100%</td><td>40</td><td>6 de 6</td></tr>
+<tr><td>T2 Dois caminhos</td><td>10</td><td>10</td><td>10</td><td>100%</td><td>60</td><td>7 de 7</td></tr>
+<tr><td>T3 Falha de R1</td><td>20</td><td>20</td><td>10</td><td>100%</td><td>100</td><td>6 de 6</td></tr>
+<tr><td>T4 Falha de R2</td><td>20</td><td>20</td><td>10</td><td>100%</td><td>110</td><td>7 de 7</td></tr>
+<tr class="bad"><td>T5 R2 e R4 fora</td><td>20</td><td>10</td><td>10</td><td>50%</td><td>100</td><td>5 de 5</td></tr>
+<tr class="bad"><td>T6 TTL insuficiente</td><td>10</td><td>0</td><td>0</td><td>0%</td><td>40</td><td>5 de 5</td></tr>
+<tr><td>T7 Pacote repetido</td><td>1</td><td>1</td><td>0</td><td>100%</td><td>4</td><td>6 de 6</td></tr>
+<tr><td>T8 Extra: validação</td><td>1</td><td>1</td><td>0</td><td>100%</td><td>11</td><td>4 de 4</td></tr>
+</table>
+<p class="small">Execução de 03/12/2026, intervalo de 2 s · taxa = 100 × únicas ÷ geradas · envios = aceitos pelo socket (sensor + retransmissores) · resultados/tabela_resultados.md</p>
+<aside>Resultados (1 min). Todos os números saem dos logs pelo analisar.py, que também confere cada teste contra o que o enunciado espera. As linhas destacadas são as que deveriam mesmo perder leituras: T5, com os dois caminhos cortados, fica em 50%; T6, com TTL insuficiente, não entrega nada. Os envios de T4 são 110 porque R1 continua encaminhando para R2 mesmo depois que R2 caiu.</aside>
+</section>

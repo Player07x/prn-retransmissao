@@ -1,0 +1,19 @@
+<section id="testes" class="alt">
+<div class="head">
+<p class="eyebrow">Testes</p>
+<h2>Sete testes obrigatórios e um extra de validação</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:26%">Teste</th><th style="width:38%">Configuração</th><th>Evidência esperada</th></tr>
+<tr><td>T1 Um caminho</td><td>S, R1, R2 e C · 10 leituras</td><td>Entrega pelos três saltos de cima</td></tr>
+<tr><td>T2 Dois caminhos</td><td>Seis nós · 10 leituras</td><td>10 únicas e 10 duplicatas em C</td></tr>
+<tr><td>T3 Falha de R1</td><td>Desliga R1 na pausa · 20 leituras</td><td>11–20 chegam por R3 → R4</td></tr>
+<tr><td>T4 Falha de R2</td><td>Desliga R2 na pausa · 20 leituras</td><td>R1 tenta R2; R3 → R4 entrega</td></tr>
+<tr><td>T5 Dois cortes</td><td>Desliga R2 e R4 na pausa</td><td>11–20 não chegam a C</td></tr>
+<tr><td>T6 TTL insuficiente</td><td>Seis nós · TTL inicial 2</td><td>R2 e R4 descartam com TTL 0</td></tr>
+<tr><td>T7 Pacote repetido</td><td>S envia 2 cópias iguais a R1</td><td>R1 encaminha 1 e descarta 1</td></tr>
+<tr><td>T8 Extra</td><td>Pacotes inválidos e intrusos</td><td>Erros de formato e remetente</td></tr>
+</table>
+<p class="small">executar_testes.py: receptores antes do sensor, intervalo de 2 s, pausa após a leitura 10, desligamento com Ctrl+C (SIGINT), 5 s de espera no fim.</p>
+<aside>Testes (45 s). Cada teste roda em processos novos, com pasta própria em resultados. Nos testes de falha, o sensor pausa depois de enviar as duas cópias da leitura 10; esperamos as mensagens em trânsito, derrubamos os nós com Ctrl+C e retomamos na leitura 11. A interrupção fica registrada no log do sensor. O T8 é um extra nosso para mostrar a validação: JSON inválido, campo faltando, destino errado, TTL texto ou negativo e remetentes não permitidos.</aside>
+</section>

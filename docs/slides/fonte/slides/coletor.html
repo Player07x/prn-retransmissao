@@ -1,0 +1,24 @@
+<section id="coletor">
+<div class="head">
+<p class="eyebrow">Coletor e logs</p>
+<h2>C salva cada leitura uma vez; todo nó registra cada evento</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<h3>Coletor C</h3>
+<ul style="font-size:28px; color:#4A5661; display:flex; flex-direction:column; gap:12px; margin:0">
+<li>Aceita só R2 e R4 como remetentes</li>
+<li>Aceita TTL 0, pois é o destino</li>
+<li>1ª cópia: entrega_unica e uma linha no CSV de leituras</li>
+<li>Demais cópias: duplicata</li>
+</ul>
+</div>
+<div class="card ink">
+<h3>Log CSV por nó</h3>
+<p class="body mono" style="font-size:24px">id_execucao · horario · no · origem · sequencia · remetente_salto · proximo_no · ttl · acao</p>
+<p class="body">Ações distintas para geração, envio, recepção, entrega única, duplicata, descarte por TTL e erro de formato ou remetente.</p>
+</div>
+</div>
+<p class="lead">Envio aceito não é entrega. O analisar.py cruza cada <b>envio_aceito</b> com a <b>recepcao</b> no log do próximo nó.</p>
+<aside>Coletor e logs (1 min). O coletor guarda em um dicionário a primeira cópia de cada identificador e grava o CSV com horário, temperatura, TTL e último retransmissor. Os logs seguem o formato pedido: id da execução, horário, nó, origem, sequência, remetente do salto, próximo nó, TTL e ação. O id da execução aparece no nome dos arquivos e em cada linha. O script de análise conta tudo por nó e mostra os envios que ficaram sem recepção, que é como distinguimos um envio a um nó desligado.</aside>
+</section>

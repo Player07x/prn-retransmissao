@@ -1,0 +1,130 @@
+:root {
+  --ink: #14212B;
+  --paper: #F5F3EE;
+  --paper2: #E8E4DA;
+  --teal: #1F6F84;
+  --teal-light: #6FB8C9;
+  --orange: #B4461F;
+  --orange-light: #F08A5D;
+  --muted: #4A5661;
+  --soft: #C9D3DA;
+  --rule: #CFC9BC;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.dark { background: var(--ink); color: var(--paper); }
+section.alt { background: var(--paper2); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.1; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 30px; }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--teal); letter-spacing: 1px; }
+.dark .eyebrow { color: var(--teal-light); }
+.lead { font-size: 32px; color: var(--muted); }
+.dark .lead { color: var(--soft); }
+.small { font-size: 24px; color: var(--muted); }
+.dark .small { color: var(--soft); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* Capa */
+.cover-meta { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta p { font-size: 28px; color: var(--soft); }
+.cover-bar { display: flex; gap: 16px; }
+
+/* Cartões */
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--paper2);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.alt .card { background: var(--paper); }
+.card.teal { border-top: 8px solid var(--teal); }
+.card.orange { border-top: 8px solid var(--orange); }
+.card.ink { border-top: 8px solid var(--ink); }
+.card .label { font-size: 24px; font-weight: 600; color: var(--teal); }
+.card .label-o { font-size: 24px; font-weight: 600; color: var(--orange); }
+.card .body { font-size: 28px; color: var(--muted); }
+.card .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.0; color: var(--ink); }
+
+/* Números grandes (slide escuro) */
+.stats { display: flex; gap: 24px; }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--muted); padding-top: 24px; }
+.stat .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.0; color: var(--orange-light); }
+.stat .t { font-size: 28px; color: var(--soft); }
+
+/* Tabelas */
+table { font-size: 26px; color: var(--ink); width: 100%; }
+.t24 { font-size: 24px; }
+tr.head-row { background: var(--ink); }
+th { color: var(--paper); font-weight: 600; text-align: left; }
+tr.hl { background: #DCEBEE; }
+tr.bad { background: #F5E0D6; }
+
+/* Diagrama de topologia */
+.topo { position: relative; width: 1664px; height: 600px; }
+.node {
+  position: absolute;
+  box-sizing: border-box;
+  width: 240px;
+  height: 120px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.node.up { border-color: var(--teal); }
+.node.down { border-color: var(--orange); }
+.node .nm { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.0; }
+.node .pt { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted); }
+.edge-l { position: absolute; width: 96px; font-size: 24px; font-weight: 600; color: var(--muted); }
+.c-up { color: var(--teal); border-width: 3px; }
+.c-down { color: var(--orange); border-width: 3px; }
+.c-ink { color: var(--ink); border-width: 3px; }
+
+/* Bloco de código */
+.code {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 32px 40px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+}
+.code .k { color: var(--teal-light); }
+.code .c { color: var(--soft); }
+
+.row { display: flex; gap: 48px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+.pill { font-size: 24px; font-weight: 600; background: var(--ink); color: var(--paper); padding: 8px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.ok { background: var(--teal); }
+.pill.warn { background: var(--orange); }
+
+.spacer { flex: 1; }

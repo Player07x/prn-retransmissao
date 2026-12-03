@@ -1,0 +1,17 @@
+<section id="retransmissor">
+<div class="head">
+<p class="eyebrow">Retransmissores R1–R4</p>
+<h2>Cinco verificações, nesta ordem, para cada datagrama</h2>
+</div>
+<table style="font-size:28px">
+<tr class="head-row"><th style="width:6%">#</th><th style="width:52%">Verificação</th><th>Se falhar, o log registra</th></tr>
+<tr><td>1</td><td>Remetente permitido, pela porta de origem</td><td>erro_remetente</td></tr>
+<tr><td>2</td><td>JSON, campos, tipos, destino = C e TTL ≥ 0</td><td>erro_formato</td></tr>
+<tr><td>3</td><td>(origem, sequencia) ainda não encaminhado</td><td>descarte_duplicata</td></tr>
+<tr><td>4</td><td>TTL recebido maior que 0</td><td>descarte_ttl</td></tr>
+<tr class="hl"><td>5</td><td>Envia ao próximo nó com TTL − 1</td><td>envio_tentativa, depois envio_aceito ou envio_erro</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="lead">O identificador só entra em <b>ja_encaminhados</b> depois do <b>envio_aceito</b>. Um erro de envio é registrado e o nó continua recebendo.</p>
+<aside>Retransmissor (1 min). Mostrar no código a função executar_retransmissor em no.py. Todo datagrama gera um evento de recepção e passa por estas verificações. A ordem importa: primeiro quem mandou, depois se o pacote é válido, depois se já foi encaminhado, e só então o TTL. Tentativa, envio aceito e erro de envio são registrados separadamente, como pede o enunciado. Um envio aceito pelo socket UDP não prova que o próximo nó recebeu.</aside>
+</section>

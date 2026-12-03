@@ -1,0 +1,31 @@
+<section id="pacote" class="alt">
+<div class="head">
+<p class="eyebrow">Pacote</p>
+<h2>Um JSON de cinco campos; o TTL cai um por salto</h2>
+</div>
+<div class="row">
+<div class="col" style="flex:0 0 600px">
+<div class="code">
+<p class="mono" style="font-size:28px">{</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"origem": "S",</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"destino": "C",</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"sequencia": 42,</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"ttl": 2,</p>
+<p class="mono" style="font-size:28px">&#160;&#160;"temperatura_c": 27.4</p>
+<p class="mono" style="font-size:28px">}</p>
+</div>
+<p class="small">O par (origem, sequencia) identifica a leitura. As duas cópias levam o mesmo identificador e a mesma temperatura.</p>
+</div>
+<div class="col">
+<table>
+<tr class="head-row"><th style="width:44%">Salto</th><th style="width:28%">TTL recebido</th><th>T6 (TTL inicial 2)</th></tr>
+<tr><td>Antes do envio (S)</td><td>3</td><td>2</td></tr>
+<tr><td>S → R1 · S → R3</td><td>2</td><td>1</td></tr>
+<tr><td>R1 → R2 · R3 → R4</td><td>1</td><td>0: descarta</td></tr>
+<tr><td>R2 → C · R4 → C</td><td>0: aceito em C</td><td>não chega</td></tr>
+</table>
+<p class="small">Validação: origem é texto, destino é "C", sequencia é inteiro ≥ 1, ttl é inteiro ≥ 0 (bool recusado), temperatura_c é número.</p>
+</div>
+</div>
+<aside>Pacote (45 s). Mostrar o JSON. O TTL vale 3 antes do primeiro envio; o sensor já envia com 2, porque o salto S → R conta. Cada retransmissor reduz um. Em C o TTL é 0, e o destino aceita. No teste T6, com TTL inicial 2, quem recebe 0 é R2 ou R4, que descartam por limite de saltos. A validação de tipos é rígida: um ttl "2" como texto, negativo ou True é rejeitado como erro de formato.</aside>
+</section>

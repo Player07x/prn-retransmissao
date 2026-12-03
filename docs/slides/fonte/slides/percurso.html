@@ -1,0 +1,19 @@
+<section id="percurso">
+<div class="head">
+<p class="eyebrow">Percurso de uma leitura</p>
+<h2>A leitura S#5 do T2, reconstruída pelos logs</h2>
+</div>
+<table style="font-size:26px">
+<tr class="head-row"><th style="width:20%">Horário</th><th style="width:8%">Nó</th><th style="width:58%">O que o log registra</th><th>TTL</th></tr>
+<tr><td>06:17:06.584</td><td>S</td><td>leitura_gerada (27,0 °C)</td><td>3</td></tr>
+<tr><td>06:17:06.584</td><td>S</td><td>envio_aceito para R1 e para R3</td><td>2</td></tr>
+<tr><td>06:17:06.585</td><td>R1</td><td>recepcao de S, envio_aceito para R2</td><td>2 → 1</td></tr>
+<tr><td>06:17:06.585</td><td>R3</td><td>recepcao de S, envio_aceito para R4</td><td>2 → 1</td></tr>
+<tr><td>06:17:06.585</td><td>R4</td><td>recepcao de R3, envio_aceito para C</td><td>1 → 0</td></tr>
+<tr><td>06:17:06.585</td><td>R2</td><td>recepcao de R1, envio_aceito para C</td><td>1 → 0</td></tr>
+<tr class="hl"><td>06:17:06.585</td><td>C</td><td>recepcao de R2: entrega_unica, linha no CSV</td><td>0</td></tr>
+<tr class="bad"><td>06:17:06.585</td><td>C</td><td>recepcao de R4: duplicata</td><td>0</td></tr>
+</table>
+<p class="small">python3 analisar.py --rastrear T2 5 · 21 eventos em resultados/T2/percurso_seq5.md · os dois caminhos levaram cerca de 1 ms no loopback</p>
+<aside>Percurso (1 min). O enunciado pede para escolher uma leitura e reconstruir o percurso. Pegamos a leitura 5 do T2. O mesmo identificador e a mesma temperatura aparecem em todos os nós; o TTL cai um por salto; e cada recepção tem um envio aceito correspondente no nó anterior. No coletor, a cópia de R2 chegou primeiro e foi salva; a de R4 virou duplicata. Na demonstração vamos gerar esta mesma tabela ao vivo.</aside>
+</section>

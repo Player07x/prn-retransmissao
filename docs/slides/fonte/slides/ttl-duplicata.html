@@ -1,0 +1,27 @@
+<section id="ttl-duplicata" class="alt">
+<div class="head">
+<p class="eyebrow">TTL, duplicata e validação (T6, T7, T8)</p>
+<h2>Os descartes acontecem onde o enunciado prevê</h2>
+</div>
+<div class="cards">
+<div class="card orange">
+<p class="label-o">T6 · TTL inicial 2</p>
+<p class="big">20</p>
+<p class="small">descartes por TTL</p>
+<p class="body">R2 e R4 recebem TTL 0 e descartam as 10 cópias de cada caminho. C não recebe nenhum datagrama.</p>
+</div>
+<div class="card teal">
+<p class="label">T7 · pacote repetido</p>
+<p class="big">1 + 1</p>
+<p class="small">encaminhado + descartado em R1</p>
+<p class="body">R1 recebe duas cópias idênticas, encaminha a primeira e descarta a segunda como duplicata. C recebe 1 leitura.</p>
+</div>
+<div class="card ink">
+<p class="label">T8 · extra: validação</p>
+<p class="big">8</p>
+<p class="small">pacotes inválidos recusados</p>
+<p class="body">6 erros de formato em R1, 1 remetente estranho em R1 e 1 envio direto S → C recusado. Só o pacote válido chega.</p>
+</div>
+</div>
+<aside>TTL e duplicatas (1 min). No T6 o pacote sai do sensor com TTL 1, chega a R1 e R3 com 1, sai com 0, e R2 e R4 descartam por limite de saltos: 20 descartes, nada chega. No T7 o sensor manda duas vezes o mesmo pacote para R1; o identificador (S, 1) já está no conjunto de encaminhados na segunda vez, então R1 descarta. No T8, que fizemos a mais, testamos cada regra de validação: JSON inválido, lista em vez de objeto, campo faltando, destino X, TTL como texto e TTL negativo, além de um processo intruso numa porta qualquer e de S tentando falar direto com C.</aside>
+</section>

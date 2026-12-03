@@ -1,0 +1,28 @@
+<section id="falhas">
+<div class="head">
+<p class="eyebrow">Falhas (T3, T4, T5)</p>
+<h2>Com um caminho de pé, as leituras continuam chegando</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<p class="label">T3 · R1 desligado</p>
+<p class="big">10 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">Todas chegaram por R3 → R4. Os 10 envios S → R1 depois da pausa ficaram sem recepção.</p>
+</div>
+<div class="card teal">
+<p class="label">T4 · R2 desligado</p>
+<p class="big">10 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">R1 seguiu enviando a R2: 20 envios aceitos pelo socket, 10 sem recepção. R3 → R4 manteve a entrega.</p>
+</div>
+<div class="card orange">
+<p class="label-o">T5 · R2 e R4 desligados</p>
+<p class="big">0 de 10</p>
+<p class="small">leituras 11–20 entregues</p>
+<p class="body">Com um nó fora em cada caminho, nada chega a C. A taxa de entrega do teste caiu para 50%.</p>
+</div>
+</div>
+<p class="lead">O sensor envia pelos dois caminhos o tempo todo. Não há descoberta de rotas: a continuidade vem do caminho que sobrou.</p>
+<aside>Falhas (1 min 30 s). Este é o ponto central da redundância. Em T3 e T4 cai um retransmissor e a entrega continua 100%, porque o outro caminho não depende dele. O T4 mostra algo importante do UDP: R1 continua enviando para R2, e o socket aceita os envios, mas o log de R2 não tem recepção. Envio aceito não é entrega. No T5 derrubamos um nó de cada caminho e as leituras 11 a 20 param de chegar. Qualquer par com um nó em cada caminho tem o mesmo efeito, assim como a falha de S ou de C.</aside>
+</section>

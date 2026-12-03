@@ -1,0 +1,24 @@
+<section id="conclusoes">
+<div class="head">
+<p class="eyebrow">Conclusões</p>
+<h2>Redundância manteve a entrega, ao custo do dobro de tráfego</h2>
+</div>
+<div class="cards">
+<div class="card teal">
+<p class="big">100%</p>
+<p class="body">das leituras entregues em três saltos com os dois caminhos ativos (T1, T2) e com um retransmissor fora (T3, T4).</p>
+</div>
+<div class="card orange">
+<p class="big">2×</p>
+<p class="body">envios para ter redundância: 60 contra 30. Um nó fora em cada caminho corta a entrega (T5: 50%).</p>
+</div>
+<div class="card ink">
+<p class="big">1 linha</p>
+<p class="body">por leitura no coletor, graças à deduplicação por (origem, sequencia). O TTL bloqueou pacotes sem saltos suficientes (T6).</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="small"><b>Limitações:</b> tudo roda no loopback, sem alcance, perda ou atraso de rádio · vizinhos fixos, sem descoberta de rotas nem confirmação · remetente identificado pela porta, sem autenticação.</p>
+<p class="small">Repositório: github.com/Player07x/prn-retransmissao · Relatório técnico entregue junto</p>
+<aside>Conclusões (45 s). Fechar com as três mensagens: o multi-hop funciona; a redundância de dois caminhos disjuntos mantém a entrega com uma falha isolada, mas dobra o tráfego e não resiste a uma falha em cada caminho; e a deduplicação mais o TTL mantêm o coletor limpo. Citar as limitações da emulação e abrir para perguntas.</aside>
+</section>

@@ -1,0 +1,26 @@
+<section id="problema">
+<div class="head">
+<p class="eyebrow">O problema</p>
+<h2>O sensor não alcança o coletor sozinho</h2>
+<p class="lead">Cada leitura precisa de três saltos. Para tolerar falhas, o sensor envia uma cópia por cada um de dois caminhos independentes.</p>
+</div>
+<div class="spacer"></div>
+<div class="cards">
+<div class="card teal">
+<p class="label">Multi-hop</p>
+<h3>Três saltos até C</h3>
+<p class="body">Cada nó só fala com o vizinho previsto na tabela. O pacote passa por dois retransmissores antes de chegar ao coletor.</p>
+</div>
+<div class="card orange">
+<p class="label-o">Redundância</p>
+<h3>Dois caminhos disjuntos</h3>
+<p class="body">R1 → R2 e R3 → R4 não têm nó em comum. A falha de um retransmissor derruba só o seu caminho.</p>
+</div>
+<div class="card ink">
+<p class="label">Controle</p>
+<h3>Duplicatas e TTL</h3>
+<p class="body">O par (origem, sequencia) evita salvar a mesma leitura duas vezes. O TTL limita quantos saltos o pacote pode dar.</p>
+</div>
+</div>
+<aside>Contexto (45 s). Numa Packet Radio Network, um nó longe do destino depende de outros nós para repassar seus pacotes. Aqui o sensor S está longe do coletor C: cada leitura passa por dois retransmissores. Como qualquer retransmissor pode falhar, o sensor manda uma cópia por cada caminho. Isso cria duplicatas no coletor, que precisam ser controladas, e o TTL impede que um pacote circule além do necessário.</aside>
+</section>

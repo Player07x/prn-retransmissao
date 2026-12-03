@@ -31,7 +31,12 @@ prn-retransmissao/
 ├── executar_testes.py   # roda T1..T8 automaticamente (pausa e desligamento incluídos)
 ├── analisar.py          # contagens, conferência com o enunciado e percurso de uma leitura
 ├── docs/
-│   └── planejamento-estrutura-do-projeto.pdf   # etapa de planejamento
+│   ├── planejamento-estrutura-do-projeto.pdf   # etapa de planejamento
+│   └── slides/
+│       ├── apresentacao.pdf          # slides da apresentação (14 páginas)
+│       ├── apresentacao.html         # mesmos slides no navegador, com notas
+│       ├── montar_apresentacao.py    # gera o .html a partir de fonte/
+│       └── fonte/                    # deck.json, deck.css e um HTML por slide
 ├── resultados/
 │   ├── tabela_resultados.md / .csv   # uma linha por teste
 │   └── T1 ... T8/
@@ -221,6 +226,20 @@ mostra o percurso da leitura S#5 do T2 em todos os nós.
 | T7 | R1 encaminha uma cópia e descarta a repetição. C recebe 1 leitura. |
 
 Os valores medidos estão em [`resultados/tabela_resultados.md`](resultados/tabela_resultados.md).
+
+## Apresentação
+
+Os slides estão em [`docs/slides/apresentacao.pdf`](docs/slides/apresentacao.pdf).
+A versão [`docs/slides/apresentacao.html`](docs/slides/apresentacao.html) abre em
+qualquer navegador: **→** ou espaço avança, **←** volta, **N** mostra as notas do
+apresentador e **F** liga a tela cheia. Ela carrega as fontes do Google Fonts;
+sem internet, o navegador usa Arial.
+
+Para regenerar o HTML depois de editar `docs/slides/fonte/`:
+
+```bash
+python3 docs/slides/montar_apresentacao.py
+```
 
 ## Etapas do desenvolvimento
 

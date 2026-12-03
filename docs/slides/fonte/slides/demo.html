@@ -1,0 +1,31 @@
+<section id="demo" class="dark">
+<div class="head">
+<p class="eyebrow">Demonstração ao vivo</p>
+<h2>Uma falha e um descarte de duplicata, nos terminais</h2>
+</div>
+<div class="cards">
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">1 · Subir a rede</p>
+<p class="body" style="color:#C9D3DA">C, R1, R2, R3 e R4 em cinco terminais, sempre antes do sensor.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">2 · Falha (T4)</p>
+<p class="body" style="color:#C9D3DA">Na pausa após a leitura 10, Ctrl+C no R2 e Enter no sensor.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">3 · Seguir a leitura</p>
+<p class="body" style="color:#C9D3DA">Rastrear uma leitura depois da falha: só o caminho R3 → R4.</p>
+</div>
+<div class="card" style="background:#1E2F3B">
+<p class="label" style="color:#6FB8C9">4 · Duplicata (T7)</p>
+<p class="body" style="color:#C9D3DA">S manda o mesmo pacote duas vezes; R1 descarta o segundo.</p>
+</div>
+</div>
+<div class="code" style="background:#0D161D">
+<p class="mono" style="font-size:26px">python3 no.py --papel C --teste T4     <span style="color:#C9D3DA"># idem para R1, R2, R3, R4</span></p>
+<p class="mono" style="font-size:26px">python3 no.py --papel S --teste T4 --leituras 20 --pausa-em 10</p>
+<p class="mono" style="font-size:26px">python3 analisar.py --rastrear T4 12</p>
+<p class="mono" style="font-size:26px">python3 no.py --papel S --teste T7 --modo repetido</p>
+</div>
+<aside>Demonstração (2 min). Roteiro: abrir seis terminais lado a lado. Subir C, R1, R2, R3 e R4 com --teste T4 e depois o sensor com 20 leituras e pausa na 10. Mostrar os eventos passando nos terminais. Na pausa, Ctrl+C no R2, digitar R2 e Enter no sensor. Mostrar que R1 continua imprimindo envio_aceito para R2, mas R2 não existe mais, e que C continua recebendo por R4. Ao final, rodar analisar.py --rastrear T4 12. Se o tempo permitir, rodar o T7 com C, R1 e R2 e mostrar o descarte_duplicata em R1. Plano B: python3 executar_testes.py T4 T7 roda tudo sozinho em cerca de 1 minuto.</aside>
+</section>
