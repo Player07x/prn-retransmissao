@@ -31,6 +31,7 @@ prn-retransmissao/
 ├── executar_testes.py   # roda T1..T8 automaticamente (pausa e desligamento incluídos)
 ├── analisar.py          # contagens, conferência com o enunciado e percurso de uma leitura
 ├── docs/
+│   ├── relatorio-tecnico.pdf                   # relatório técnico (5 páginas)
 │   ├── planejamento-estrutura-do-projeto.pdf   # etapa de planejamento
 │   └── slides/
 │       ├── apresentacao.pdf          # slides da apresentação (14 páginas)
@@ -227,8 +228,9 @@ mostra o percurso da leitura S#5 do T2 em todos os nós.
 
 Os valores medidos estão em [`resultados/tabela_resultados.md`](resultados/tabela_resultados.md).
 
-## Apresentação
+## Relatório e apresentação
 
+O relatório técnico está em [`docs/relatorio-tecnico.pdf`](docs/relatorio-tecnico.pdf).
 Os slides estão em [`docs/slides/apresentacao.pdf`](docs/slides/apresentacao.pdf).
 A versão [`docs/slides/apresentacao.html`](docs/slides/apresentacao.html) abre em
 qualquer navegador: **→** ou espaço avança, **←** volta, **N** mostra as notas do
