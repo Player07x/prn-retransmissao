@@ -1,0 +1,3 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T6-20261203-061932,2026-12-03T06:19:32.216,C,,,,,,inicio,,127.0.0.1:5005 teste=T6
+T6-20261203-061932,2026-12-03T06:19:56.062,C,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

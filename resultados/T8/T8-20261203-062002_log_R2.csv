@@ -1,0 +1,6 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T8-20261203-062002,2026-12-03T06:20:02.124,R2,,,,,,inicio,,127.0.0.1:5002 teste=T8
+T8-20261203-062002,2026-12-03T06:20:04.131,R2,S,1,R1,,1,recepcao,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.131,R2,S,1,R2,C,0,envio_tentativa,25.0,
+T8-20261203-062002,2026-12-03T06:20:04.132,R2,S,1,R2,C,0,envio_aceito,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:09.570,R2,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

@@ -1,0 +1,5 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T7-20261203-061956,2026-12-03T06:19:56.194,C,,,,,,inicio,,127.0.0.1:5005 teste=T7
+T7-20261203-061956,2026-12-03T06:19:56.991,C,S,1,R2,,0,recepcao,23.2,80 bytes
+T7-20261203-061956,2026-12-03T06:19:56.991,C,S,1,R2,,0,entrega_unica,23.2,salva em T7-20261203-061956_leituras_C.csv
+T7-20261203-061956,2026-12-03T06:20:01.998,C,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

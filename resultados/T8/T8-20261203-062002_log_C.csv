@@ -1,0 +1,7 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T8-20261203-062002,2026-12-03T06:20:02.138,C,,,,,,inicio,,127.0.0.1:5005 teste=T8
+T8-20261203-062002,2026-12-03T06:20:04.132,C,S,1,R2,,0,recepcao,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.132,C,S,1,R2,,0,entrega_unica,25.0,salva em T8-20261203-062002_leituras_C.csv
+T8-20261203-062002,2026-12-03T06:20:04.331,C,S,2,S,,0,recepcao,26.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.331,C,S,2,S,,0,erro_remetente,26.0,"permitidos: R2, R4"
+T8-20261203-062002,2026-12-03T06:20:09.539,C,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

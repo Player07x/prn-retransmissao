@@ -1,0 +1,8 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T7-20261203-061956,2026-12-03T06:19:56.204,R1,,,,,,inicio,,127.0.0.1:5001 teste=T7
+T7-20261203-061956,2026-12-03T06:19:56.991,R1,S,1,S,,2,recepcao,23.2,80 bytes
+T7-20261203-061956,2026-12-03T06:19:56.991,R1,S,1,R1,R2,1,envio_tentativa,23.2,
+T7-20261203-061956,2026-12-03T06:19:56.991,R1,S,1,R1,R2,1,envio_aceito,23.2,80 bytes
+T7-20261203-061956,2026-12-03T06:19:56.991,R1,S,1,S,,2,recepcao,23.2,80 bytes
+T7-20261203-061956,2026-12-03T06:19:56.991,R1,S,1,S,,2,descarte_duplicata,23.2,identificador já encaminhado
+T7-20261203-061956,2026-12-03T06:20:02.030,R1,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

@@ -1,0 +1,20 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T8-20261203-062002,2026-12-03T06:20:02.122,R1,,,,,,inicio,,127.0.0.1:5001 teste=T8
+T8-20261203-062002,2026-12-03T06:20:02.928,R1,,,S,,,recepcao,,15 bytes
+T8-20261203-062002,2026-12-03T06:20:02.928,R1,,,S,,,erro_formato,,JSON inválido
+T8-20261203-062002,2026-12-03T06:20:03.128,R1,,,S,,,recepcao,,9 bytes
+T8-20261203-062002,2026-12-03T06:20:03.128,R1,,,S,,,erro_formato,,pacote não é um objeto JSON
+T8-20261203-062002,2026-12-03T06:20:03.329,R1,S,1,S,,2,recepcao,,57 bytes
+T8-20261203-062002,2026-12-03T06:20:03.329,R1,S,1,S,,2,erro_formato,,campo ausente: temperatura_c
+T8-20261203-062002,2026-12-03T06:20:03.529,R1,S,1,S,,2,recepcao,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:03.529,R1,S,1,S,,2,erro_formato,25.0,destino inválido: 'X' (esperado 'C')
+T8-20261203-062002,2026-12-03T06:20:03.729,R1,S,1,S,,2,recepcao,25.0,82 bytes
+T8-20261203-062002,2026-12-03T06:20:03.729,R1,S,1,S,,2,erro_formato,25.0,ttl não é inteiro: '2'
+T8-20261203-062002,2026-12-03T06:20:03.930,R1,S,1,S,,-1,recepcao,25.0,81 bytes
+T8-20261203-062002,2026-12-03T06:20:03.930,R1,S,1,S,,-1,erro_formato,25.0,ttl negativo: -1
+T8-20261203-062002,2026-12-03T06:20:04.130,R1,S,1,S,,2,recepcao,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.131,R1,S,1,R1,R2,1,envio_tentativa,25.0,
+T8-20261203-062002,2026-12-03T06:20:04.131,R1,S,1,R1,R2,1,envio_aceito,25.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.531,R1,S,3,127.0.0.1:42785,,2,recepcao,27.0,80 bytes
+T8-20261203-062002,2026-12-03T06:20:04.531,R1,S,3,127.0.0.1:42785,,2,erro_remetente,27.0,permitidos: S
+T8-20261203-062002,2026-12-03T06:20:09.555,R1,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)

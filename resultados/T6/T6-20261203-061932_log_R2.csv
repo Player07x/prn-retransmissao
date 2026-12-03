@@ -1,0 +1,23 @@
+id_execucao,horario,no,origem,sequencia,remetente_salto,proximo_no,ttl,acao,temperatura_c,detalhe
+T6-20261203-061932,2026-12-03T06:19:32.223,R2,,,,,,inicio,,127.0.0.1:5002 teste=T6
+T6-20261203-061932,2026-12-03T06:19:33.019,R2,S,1,R1,,0,recepcao,22.4,80 bytes
+T6-20261203-061932,2026-12-03T06:19:33.020,R2,S,1,R1,,0,descarte_ttl,22.4,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:35.020,R2,S,2,R1,,0,recepcao,25.3,80 bytes
+T6-20261203-061932,2026-12-03T06:19:35.020,R2,S,2,R1,,0,descarte_ttl,25.3,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:37.020,R2,S,3,R1,,0,recepcao,27.1,80 bytes
+T6-20261203-061932,2026-12-03T06:19:37.020,R2,S,3,R1,,0,descarte_ttl,27.1,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:39.020,R2,S,4,R1,,0,recepcao,32.5,80 bytes
+T6-20261203-061932,2026-12-03T06:19:39.021,R2,S,4,R1,,0,descarte_ttl,32.5,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:41.021,R2,S,5,R1,,0,recepcao,32.4,80 bytes
+T6-20261203-061932,2026-12-03T06:19:41.021,R2,S,5,R1,,0,descarte_ttl,32.4,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:43.021,R2,S,6,R1,,0,recepcao,31.0,80 bytes
+T6-20261203-061932,2026-12-03T06:19:43.021,R2,S,6,R1,,0,descarte_ttl,31.0,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:45.021,R2,S,7,R1,,0,recepcao,27.7,80 bytes
+T6-20261203-061932,2026-12-03T06:19:45.022,R2,S,7,R1,,0,descarte_ttl,27.7,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:47.023,R2,S,8,R1,,0,recepcao,24.3,80 bytes
+T6-20261203-061932,2026-12-03T06:19:47.023,R2,S,8,R1,,0,descarte_ttl,24.3,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:49.023,R2,S,9,R1,,0,recepcao,32.3,80 bytes
+T6-20261203-061932,2026-12-03T06:19:49.024,R2,S,9,R1,,0,descarte_ttl,32.3,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:51.024,R2,S,10,R1,,0,recepcao,22.2,81 bytes
+T6-20261203-061932,2026-12-03T06:19:51.025,R2,S,10,R1,,0,descarte_ttl,22.2,TTL 0: limite de saltos atingido
+T6-20261203-061932,2026-12-03T06:19:56.092,R2,,,,,,encerramento,,interrompido (Ctrl+C / SIGTERM)
