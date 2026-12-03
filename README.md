@@ -30,6 +30,8 @@ prn-retransmissao/
 ├── no.py                # programa único que executa S, R1, R2, R3, R4 ou C
 ├── executar_testes.py   # roda T1..T8 automaticamente (pausa e desligamento incluídos)
 ├── analisar.py          # contagens, conferência com o enunciado e percurso de uma leitura
+├── docs/
+│   └── planejamento-estrutura-do-projeto.pdf   # etapa de planejamento
 ├── resultados/
 │   ├── tabela_resultados.md / .csv   # uma linha por teste
 │   └── T1 ... T8/
@@ -219,6 +221,18 @@ mostra o percurso da leitura S#5 do T2 em todos os nós.
 | T7 | R1 encaminha uma cópia e descarta a repetição. C recebe 1 leitura. |
 
 Os valores medidos estão em [`resultados/tabela_resultados.md`](resultados/tabela_resultados.md).
+
+## Etapas do desenvolvimento
+
+1. **Planejamento** — [`docs/planejamento-estrutura-do-projeto.pdf`](docs/planejamento-estrutura-do-projeto.pdf):
+   portas fixas, tabela de vizinhos, papéis dos nós e organização dos arquivos.
+   Ele propõe um único `no.py` para os seis papéis.
+2. **Implementação** — o código seguiu essa estrutura e foi ampliado onde o
+   enunciado pede mais: registro separado de tentativa, envio aceito e erro;
+   identificador guardado só após o envio aceito; modo do T7; registro da
+   interrupção; id da execução nos arquivos.
+3. **Validação** — testes T1 a T7 e o extra T8, com conferência automática
+   (`analisar.py`) dos valores esperados pelo enunciado.
 
 ## Limitações da emulação
 
